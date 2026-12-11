@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — trois questions à 28 600 €</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 7 <span>/</span> Crédit immobilier (2/3) — Module 4</div><h1>Exemple commenté — trois questions à 28 600 €</h1><p class="sous">Le même dossier, avant et après la découverte</p>
+</div></header>
+<div class="wrap">
+<div class="situ"><span class="t">LA SITUATION</span><p><b>M. et Mme Mercier</b>, 31 et 33 ans, tous deux salariés, achètent leur <b>première résidence principale</b> : <b>245 000 €</b>, plus <b>18 000 €</b> de frais. Ils disposent de <b>20 000 €</b> d'apport. <b>Reste à financer : 243 000 €</b>, sur <b>25 ans</b>. Ils arrivent avec une proposition de leur banque : <b>un seul prêt classique à 3,25 %</b>. <i>Clients, montants et taux fictifs, cohérents entre eux. Ils illustrent un mécanisme, non une offre de marché.</i></p></div>
+<h2>Le dossier tel qu'il arrive</h2>
+<table><thead><tr><th><b>Un seul prêt classique — 243 000 € à 3,25 % sur 25 ans</b></th><th><b>Montant</b></th></tr></thead><tbody>
+<tr><td><b>Mensualité</b></td><td>1 184,18 €</td></tr>
+<tr><td><b>Total des intérêts</b></td><td><b>112 253,53 €</b></td></tr>
+<tr><td>Rien n'est anormal dans cette proposition. Le taux est correct, la durée cohérente.</td><td><b>Mais personne n'a posé les bonnes questions.</b></td></tr>
+</tbody></table>
+<h2>Les trois questions de la découverte</h2>
+<p><b>① « Détenez-vous un PEL ou un CEL — et depuis quand ? »</b></p>
+<div class="situ"><p><b>Vous</b> — Avez-vous un plan ou un compte épargne logement ? <b>Mme Mercier</b> — Oui, un PEL, mais il ne doit pas y avoir grand-chose dessus. <b>Vous</b> — <b>Depuis quand l'avez-vous ouvert ? Mme Mercier</b> — Mes parents l'ont ouvert quand j'étais adolescente…</p></div>
+<div class="enc al"><span class="t">POURQUOI LA SECONDE QUESTION COMPTE AUTANT QUE LA PREMIÈRE</span><p><b>Le taux du prêt PEL n'est pas celui de l'année où l'on emprunte : c'est celui en vigueur À LA DATE D'OUVERTURE du plan</b>, fixé une fois pour toutes et garanti. Un plan ancien peut donc ouvrir droit à un prêt <b>nettement plus avantageux</b> — ou au contraire moins intéressant qu'un prêt classique. <b>Sans la date, vous ne pouvez pas le savoir.</b></p></div>
+<div class="enc ci"><span class="t">ET LE MONTANT ?</span><p>Il dépend des <b>intérêts acquis</b> pendant la phase d'épargne. Un plan alimenté longtemps ouvre des droits plus élevés qu'un plan récent, même bien doté. <b>Attention à prévenir la cliente :</b> aucun retrait partiel n'est possible sur un PEL. <b>Le moindre retrait entraîne sa clôture</b> — donc la perte des droits à prêt.</p></div>
+<p><b>② « Et dans votre famille, quelqu'un en détient-il un ? »</b> C'est la question que presque personne ne pose — et elle surprend toujours.</p>
+<div class="enc ex"><span class="t">LA CESSION DES DROITS À PRÊT</span><p><b>Les droits à prêt d'un PEL ou d'un CEL peuvent être CÉDÉS entre membres d'une même famille</b>, sous conditions. Un <b>parent</b> ou un <b>grand-parent</b> détenant un plan dont il ne se servira jamais peut ainsi <b>transmettre ses droits</b> pour financer l'acquisition de son enfant. Le bénéficiaire doit lui-même détenir un plan ou un compte, ouvert depuis une durée minimale. <i>Les conditions précises et le périmètre familial exact sont à vérifier : le principe est acquis, les modalités doivent être confirmées auprès de l'établissement.</i></p></div>
+<div class="enc ci"><span class="t">CE QUE CELA CHANGE DANS VOTRE PRATIQUE</span><p>Sur un dossier de <b>jeune primo-accédant</b>, la question n'est plus seulement « avez-vous un PEL ? » mais <b>« et dans votre famille ? »</b>. C'est une question de trois secondes, et elle peut débloquer une ressource entière.</p></div>
+<p><b>③ « Quel est votre employeur ? »</b></p>
+<div class="situ"><p><b>Vous</b> — Pour qui travaillez-vous, l'un et l'autre ? <b>M. Mercier</b> — Pourquoi ? Ça change quelque chose pour le prêt ?</p></div>
+<p><b>Oui — et c'est le point le plus contre-intuitif du module.</b></p>
+<div class="enc al"><span class="t">LE DROIT NE DÉPEND PAS DU CLIENT, MAIS DE SON EMPLOYEUR</span><p>Le <b>prêt Action Logement</b> — ex-« 1 % logement » — est financé par la <b>participation des employeurs à l'effort de construction</b>. Ce n'est <b>ni un produit bancaire, ni une aide de l'État</b>. Il est réservé aux <b>salariés d'entreprises assujetties</b>, du secteur privé non agricole atteignant un certain effectif.</p><p><b>Deux clients aux revenus et au projet strictement identiques peuvent avoir, l'un un droit, l'autre non</b> — selon l'entreprise qui les emploie. <b>C'est une question de découverte, pas une question de produit.</b></p></div>
+<div class="enc ci"><span class="t">CE QU'IL FAUT VÉRIFIER ENSUITE</span><p>Les <b>plafonds de ressources</b> selon la zone et la composition du foyer · le fait que le logement soit une <b>résidence principale</b> · pour un logement neuf, le respect de la <b>réglementation environnementale</b> · et qu'aucun prêt Action Logement antérieur ne reste à solder. <b>Pensez aussi aux autres dispositifs de l'organisme</b>, notamment une <b>prime destinée aux primo-accédants</b>. L'offre évolue : vérifiez- la au moment du dossier.</p></div>
+<h2>Le dossier après la découverte</h2>
+<p>Les Mercier sont primo-accédants, leurs revenus les rendent éligibles au PTZ, Mme Mercier détient un PEL ancien, et M. Mercier travaille dans une entreprise assujettie.</p>
+<table><thead><tr><th><b>Ligne de financement</b></th><th><b>Montant</b></th><th><b>Taux</b></th><th><b>Mensualité</b></th><th><b>Intérêts</b></th></tr></thead><tbody>
+<tr><td><b>Prêt à taux zéro</b></td><td>40 000 €</td><td>0 %</td><td>133,33 €</td><td><b>0,00 €</b></td></tr>
+<tr><td><b>Prêt Action Logement</b></td><td>30 000 €</td><td>1,00 %</td><td>113,06 €</td><td>3 918,52 €</td></tr>
+<tr><td><b>Prêt épargne logement</b></td><td>25 000 €</td><td>3,20 %</td><td>121,17 €</td><td>11 350,92 €</td></tr>
+<tr><td><b>Prêt principal — le solde</b></td><td>148 000 €</td><td>3,25 %</td><td>721,23 €</td><td>68 368,40 €</td></tr>
+<tr class="tot"><td><b>TOTAL</b></td><td>243 000 €</td><td>—</td><td>1 088,79 €</td><td>83 637,85 €</td></tr>
+</tbody></table>
+<h2>La comparaison</h2>
+<table><thead><tr><th></th><th><b>Prêt unique</b></th><th><b>Après empilement</b></th></tr></thead><tbody>
+<tr><td><b>Mensualité totale</b></td><td>1 184,18 €</td><td><b>1 088,79 €</b></td></tr>
+<tr><td><b>Total des intérêts</b></td><td>112 253,53 €</td><td><b>83 637,85 €</b></td></tr>
+<tr><td><b>ÉCONOMIE</b></td><td><b>28 615,68 € D'INTÉRÊTS</b></td><td><b>— et 95,39 € de mensualité en moins</b></td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">CE QUE L'EXEMPLE DÉMONTRE — ET C'EST LE CŒUR DU MODULE</span><p><b>Près de 28 600 € d'économie, SANS AUCUNE NÉGOCIATION DE TAUX.</b> Le taux du prêt principal est resté <b>exactement le même</b> : 3,25 %. Ce qui a changé, ce n'est pas le prix obtenu — c'est le <b>montant emprunté au prix fort</b>, tombé de 243 000 € à 148 000 €.</p><p><b>Trois questions posées au bon moment. C'est tout.</b></p></div>
+<div class="enc"><span class="t">POURQUOI LES CLIENTS N'EN PARLENT JAMAIS SPONTANÉMENT</span><p>Parce qu'ils <b>ne font pas le lien</b>. Un PEL, pour eux, c'est de l'épargne — pas un droit à prêt. Leur employeur, c'est leur travail — pas une ressource de financement. Et la cession des droits à prêt, ils ignorent tout simplement que cela existe. <b>Ces ressources ne se découvrent pas : elles se demandent.</b></p></div>
+<div class="enc al"><span class="t">L'ERREUR À NE PAS COMMETTRE EN SENS INVERSE</span><p>Ne promettez rien avant d'avoir vérifié. <b>Un prêt PEL n'est pas toujours avantageux</b> : selon la date d'ouverture du plan, son taux peut être <b>supérieur</b> à celui du marché. Dans ce cas, mieux vaut ne pas le mobiliser. <b>La règle : on demande toujours, on chiffre ensuite, on décide enfin.</b></p></div>
+<p><i>Sources vérifiées au 19 août 2026 : régimes du plan et du compte épargne logement d'après des sources spécialisées concordantes ; prêt Action Logement d'après l'organisme et des sources concordantes ; PTZ d'après le décret n° 2025-299 du 29 mars 2025 (voir module 3) ; arrêté du 18 juillet 2022, annexe A. Les calculs ont été effectués et vérifiés en interne : mensualités par la formule d'annuité constante, le prêt à taux zéro étant traité en remboursement linéaire. Les taux retenus sont des hypothèses de démonstration cohérentes entre elles ; les taux réels de PEL dépendent de la date d'ouverture du plan et les conditions du prêt Action Logement sont fixées par l'organisme. Clients et montants fictifs.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
